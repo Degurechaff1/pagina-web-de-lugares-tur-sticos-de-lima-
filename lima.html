@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares Turísticos de Lima</title>
+    <link rel="stylesheet" href="lima.css">
+</head>
+<body>
+    <!-- Login -->
+    <div id="login-container">
+        <div id="login-box">
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="usuario" placeholder="Usuario">
+            <input type="password" id="contrasena" placeholder="Contraseña">
+            <button onclick="login()">Ingresar</button>
+            <p id="error" style="color:red; display:none;">Usuario o contraseña incorrectos</p>
+        </div>
+    </div>
+
+    <div class="fondo"></div>
+    
+    <div class="contenedor-principal" style="display:none;">
+        <h1 class="titulo">LUGARES TURÍSTICOS DE LIMA</h1>
+        
+        <!-- Vista de cuadrícula -->
+        <div id="vista-cuadricula" class="cuadricula">
+            <!-- Las tarjetas se crean con JavaScript -->
+        </div>
+
+        <!-- Vista de detalle -->
+        <div id="vista-detalle" class="detalle">
+            <div class="contenedor-detalle" id="contenedor-detalle">
+                <h2 id="titulo-lugar" class="detalle-titulo">Título del lugar</h2>
+                <img id="imagen-lugar" class="detalle-imagen" src="" alt="Imagen del lugar">
+                
+                <div class="seccion">
+                    <h3 class="subtitulo">Información</h3>
+                    <p id="info-categoria"></p>
+                    <p id="info-duracion"></p>
+                    <p id="info-descripcion"></p>
+                </div>
+                
+                <div class="seccion">
+                    <h3 class="subtitulo">Atracciones</h3>
+                    <ul id="lista-atracciones"></ul>
+                </div>
+                
+                <div class="seccion">
+                    <h3 class="subtitulo">Actividades</h3>
+                    <ol id="lista-actividades"></ol>
+                </div>
+
+                <div class="seccion">
+                    <h3 class="subtitulo">Comidas Típicas</h3>
+                    <div id="comidas-lugar" class="lista-imagenes">
+                        <!-- Las comidas se cargan con JS -->
+                    </div>
+                </div>
+
+                <div class="seccion">
+                    <h3 class="subtitulo">Opciones de Hospedaje</h3>
+                    <div id="hospedaje-lugar" class="lista-imagenes">
+                        <!-- Los hoteles se cargan con JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="botones">
+                <button onclick="lugarAnterior()" class="boton">← Anterior</button>
+                <button onclick="volverACuadricula()" class="boton boton-volver">Volver a lugares</button>
+                <button onclick="lugarSiguiente()" class="boton">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lima.js"></script>
+    <script>
+        // Login básico
+        function login() {
+            const usuario = document.getElementById('usuario').value;
+            const contrasena = document.getElementById('contrasena').value;
+            const error = document.getElementById('error');
+
+            // Usuario y contraseña de ejemplo
+            if(usuario === 'juan' && contrasena === '1234') {
+                document.getElementById('login-container').style.display = 'none';
+                document.querySelector('.contenedor-principal').style.display = 'block';
+            } else {
+                error.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
